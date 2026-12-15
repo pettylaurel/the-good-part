@@ -64,10 +64,10 @@ collections:
                 hint: "Dog-specific Shelterluv adoption form. Leave blank to use the general form."
 
   - name: "success-stories"
-    label: "Success stories"
+    label: "Good Part Club"
     files:
       - name: "success-stories"
-        label: "Success stories"
+        label: "Good Part Club"
         file: "data/stories.json"
         format: "json"
         fields:
