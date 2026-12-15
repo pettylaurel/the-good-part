@@ -5,6 +5,41 @@
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>The Good Part | Content Manager</title>
+    <style>
+      /* Photo list: one flat box per photo, with the image and its actions side by side.
+         Targets Decap's generated classes by name, so re-check after Decap upgrades. */
+      [class*="ListItem-listControlItem"] [class*="ListItem-listControlItem"] {
+        border: 1px solid #d9d9d9;
+        border-radius: 8px;
+        background: #fff;
+        margin: 0 0 10px;
+        box-shadow: none;
+      }
+      [class*="ListItem-listControlItem"] [class*="ListItem-listControlItem"] > [class*="NestedObjectLabel"],
+      [class*="ListItem-listControlItem"] [class*="ListItem-listControlItem"] [class*="ControlTopbar"],
+      [class*="ListItem-listControlItem"] [class*="ListItem-listControlItem"] [class*="FieldLabel"] {
+        display: none;
+      }
+      [class*="ListItem-listControlItem"] [class*="ListItem-listControlItem"] > div:last-child > div > [class*="ControlContainer"] > div {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+        padding: 12px 16px;
+      }
+      [class*="ListItem-listControlItem"] [class*="ListItem-listControlItem"] > div:last-child > div > [class*="ControlContainer"] > div > span {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+      }
+      [class*="ListItem-listControlItem"] [class*="ListItem-listControlItem"] > div:last-child > div > [class*="ControlContainer"] > div > span > div {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+      }
+    </style>
   </head>
   <body>
     <!-- Netlify Identity handles sign-in for the editor. Enable Identity and
@@ -20,6 +55,11 @@
       var INK = "#1A2525";
       var MUTED = "#6B7272";
 
+      // Desktop sizes taken from the site: listing card is 1080px wide with a
+      // 498px photo column; the detail thumbnails use the same 498px column.
+      var DOG_CARD_WIDTH = 1080;
+      var DOG_PHOTO_SIZE = 498;
+
       function formatDate(iso) {
         if (!iso) return "";
         var parts = String(iso).slice(0, 10).split("-");
@@ -31,17 +71,41 @@
 
       var DogsPreview = createClass({
         card: function (dog, i) {
+          var self = this;
           var photos = dog.photos || [];
-          var img = photos.length ? this.props.getAsset(photos[0]).toString() : null;
           var paragraphs = String(dog.bio || "").split(/\n\s*\n/).filter(Boolean);
           var facts = [dog.breed, dog.sex, dog.weight, dog.age].filter(Boolean).join(" · ");
+
+          var mainPhoto = photos.length
+            ? h("img", { src: this.props.getAsset(photos[0]).toString(), alt: dog.name || "" })
+            : null;
+
+          var thumbs = photos.length > 0
+            ? h("ul", { className: "thumbs", style: { margin: "12px 0 0", padding: 0 } },
+                photos.map(function (p, j) {
+                  return h("li", { key: j, className: "thumb-item", style: { listStyle: "none" } },
+                    h("div", { className: "thumb", "aria-current": j === 0 ? "true" : "false" },
+                      h("div", { className: "photo-wrap" },
+                        h("img", { src: self.props.getAsset(p).toString(), alt: "" })
+                      )
+                    )
+                  );
+                })
+              )
+            : null;
+
           return h("div", {
             key: i,
-            style: { background: "#fff", marginBottom: "24px", display: "grid",
-              gridTemplateColumns: "1fr 1fr", fontFamily: FONT }
+            style: { background: "#fff", marginBottom: "24px", width: DOG_CARD_WIDTH + "px",
+              display: "grid", gridTemplateColumns: DOG_PHOTO_SIZE + "px 1fr", fontFamily: FONT }
           },
-            img ? h("img", { src: img, style: { width: "100%", aspectRatio: "1 / 1", objectFit: "cover" } }) : h("div", { style: { background: "#e6e4e1" } }),
-            h("div", { style: { padding: "24px" } },
+            h("div", { style: { width: DOG_PHOTO_SIZE + "px" } },
+              h("div", { className: "photo-wrap", style: { width: DOG_PHOTO_SIZE + "px", height: DOG_PHOTO_SIZE + "px" } },
+                mainPhoto
+              ),
+              thumbs
+            ),
+            h("div", { style: { padding: "40px" } },
               dog.available === false ? h("div", { style: { color: "#B00020", fontWeight: 700, marginBottom: "8px" } }, "Hidden from listing (Available is off)") : null,
               h("h3", { style: { margin: "0 0 8px", color: INK, fontSize: "28px" } }, dog.name || "Unnamed"),
               h("div", { style: { color: MUTED, marginBottom: "16px" } }, facts),
@@ -62,26 +126,32 @@
         }
       });
 
+      // Good Part Club: uses the site's own classes at desktop size.
+      // Desktop card width = (1180px list max - 2 x 24px gaps) / 3 columns.
+      var STORY_CARD_WIDTH = 377;
+
       var StoriesPreview = createClass({
         story: function (story, i) {
-          var img = story.photo ? this.props.getAsset(story.photo).toString() : null;
+          var photo = story.photo ? this.props.getAsset(story.photo).toString() : null;
           var details = story.details || [];
-          return h("div", {
-            key: i,
-            style: { background: "#fff", padding: "24px", marginBottom: "24px", fontFamily: FONT }
-          },
-            img ? h("img", { src: img, style: { width: "100%", aspectRatio: "4 / 3", objectFit: "cover", marginBottom: "16px" } }) : null,
-            h("div", { style: { fontSize: "24px", fontWeight: 800, color: INK } },
-              story.name || "Unnamed",
-              story.fosteredByUs ? h("span", { style: { color: "#E8553D", marginLeft: "4px" } }, "*") : null
+          return h("article", { key: i, className: "story-card" },
+            h("div", { className: "photo-wrap" },
+              photo ? h("img", { src: photo, alt: story.name || "" }) : null
             ),
-            story.intro ? h("div", { style: { color: MUTED, margin: "4px 0 12px" } }, story.intro) : null,
-            story.adoptionDate ? h("div", { style: { color: INK, marginBottom: "12px" } }, formatDate(story.adoptionDate)) : null,
-            details.map(function (d, j) {
-              return h("div", { key: j, style: { color: INK, marginBottom: "6px" } },
-                h("strong", {}, d.label), " ", d.answer
-              );
-            })
+            h("h3", { className: "story-name" },
+              story.name || "",
+              story.fosteredByUs ? h("span", { className: "star" }, "*") : null
+            ),
+            h("p", { className: "story-intro" }, story.intro || ""),
+            h("p", { className: "story-date" }, formatDate(story.adoptionDate)),
+            h("dl", { className: "story-details" },
+              details.map(function (d, j) {
+                return h("div", { key: j },
+                  h("dt", { className: "story-detail-label" }, d.label || ""),
+                  h("dd", { className: "story-detail-answer" }, d.answer || "")
+                );
+              })
+            )
           );
         },
         render: function () {
@@ -89,10 +159,12 @@
           var data = this.props.entry.getIn(["data", "stories"]);
           var stories = data ? data.toJS() : [];
           var anyFostered = stories.some(function (s) { return s.fosteredByUs; });
-          return h("div", { style: { background: "#f3f2f0", padding: "32px", fontFamily: FONT } },
-            h("h2", { style: { color: INK, fontSize: "36px", margin: "0 0 24px" } }, "REAL DOGS. REAL HAPPY ENDINGS."),
-            stories.map(function (s, i) { return self.story(s, i); }),
-            anyFostered ? h("p", { style: { color: MUTED, fontSize: "14px" } }, "*Fostered by us and adopted through Caitie’s Foster Fam") : null
+          return h("div", { style: { background: "#f3f2f0", padding: "32px 0" } },
+            h("div", { className: "story-list", style: { width: STORY_CARD_WIDTH + "px", margin: "0 auto" } },
+              stories.map(function (s, i) { return self.story(s, i); })
+            ),
+            anyFostered ? h("p", { className: "footnote", style: { width: STORY_CARD_WIDTH + "px", margin: "16px auto 0" } },
+              "*Fostered by us and adopted through Caitie’s Foster Fam") : null
           );
         }
       });

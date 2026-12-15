@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us | The Good Part Rescue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="about.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="index.html"><img src="assets/images/logo.svg" alt="The Good Part Rescue"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <div class="nav-items">
+          <div class="nav-dropdown">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-about">
+              About Us
+              <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="nav-menu" id="menu-about" hidden>
+              <li><a href="about.html">Our Story</a></li>
+              <li><a href="about.html">Meet the Team</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="nav-dropdown">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-involved">
+              Get Involved
+              <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="nav-menu" id="menu-involved" hidden>
+              <li><a href="#">Volunteer</a></li>
+              <li><a href="#">Foster</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="index.html#dogs">Adopt</a>
+        </div>
+        <a class="btn-donate" href="#">Donate</a>
+      </nav>
+    </header>
+
+    <main class="about">
+      <section class="about-intro">
+        <div class="about-inner">
+          <div class="about-copy">
+            <h1>Every good story has a beginning. Here's ours.</h1>
+            <p><strong>The Good Part Rescue began with a simple realization: there's always another dog who needs help.</strong></p>
+            <p>What started with a love of dogs grew into years of fostering, volunteering, and seeing firsthand what rescue really looks like. The good days are wonderful. The hard days can be exhausting, expensive, frustrating, and sometimes heartbreaking. But there's something pretty remarkable about watching a dog who's known uncertainty begin to feel safe, settle into a home, and discover what a happy life can look like.</p>
+            <p>And once you've seen that transformation, it's hard not to want to be part of it.</p>
+          </div>
+          <div class="about-photo"><img data-about="intro" alt="" hidden></div>
+        </div>
+      </section>
+
+      <section class="about-gallery" aria-label="Photos">
+        <div class="gallery-row">
+          <div class="gallery-photo"><img data-about="gallery-0" alt="" hidden></div>
+          <div class="gallery-photo"><img data-about="gallery-1" alt="" hidden></div>
+          <div class="gallery-photo"><img data-about="gallery-2" alt="" hidden></div>
+          <div class="gallery-photo"><img data-about="gallery-3" alt="" hidden></div>
+          <div class="gallery-photo"><img data-about="gallery-4" alt="" hidden></div>
+        </div>
+      </section>
+
+      <section class="about-mission">
+        <div class="about-inner">
+          <div class="about-photo"><img data-about="mission" alt="" hidden></div>
+          <div class="about-copy">
+            <p>Founded in Houston, Texas, The Good Part Rescue grew from a desire to do more for animals. Not to reinvent rescue, but to make a meaningful difference in a way that's thoughtful, responsible, and built to last.</p>
+            <p>We believe good intentions matter, but so do good decisions. That means supporting the people who make rescue possible, using our resources wisely, and always putting the dogs at the heart of what we do.</p>
+            <p>As a small, grassroots, foster-based rescue, we give dogs in need a safe place to land, the medical care and individual attention they deserve, and the time they need to get ready for their next chapter. Then we help them find loving homes where they can feel understood, cared for, and truly thrive.</p>
+            <p>But finding forever homes is just one piece of the puzzle. Through education, advocacy, and working alongside others in animal welfare, we're also hoping to help build a future where fewer dogs need rescuing in the first place.</p>
+            <p>We know we can't save them all. But we can change the story for the ones we reach.</p>
+            <p><strong>And that's where the good part begins.</strong></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="nav.js"></script>
+    <script src="about.js"></script>
+  </body>
+</html>

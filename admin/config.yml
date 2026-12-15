@@ -32,6 +32,7 @@ collections:
                 hint: "The first photo is the card image. The rest show as thumbnails on the detail page. Maximum 18."
                 min: 1
                 max: 18
+                collapsed: false
                 field:
                   label: "Photo"
                   name: "photo"
@@ -65,6 +66,34 @@ collections:
                 widget: "string"
                 required: false
                 hint: "Dog-specific Shelterluv adoption form. Leave blank to use the general form."
+
+  - name: "about"
+    label: "About us"
+    files:
+      - name: "about"
+        label: "About us photos"
+        file: "data/about.json"
+        format: "json"
+        fields:
+          - label: "Intro photo"
+            name: "introImage"
+            widget: "image"
+            hint: "Beside the 'Every good story has a beginning' text."
+          - label: "Gallery photos"
+            name: "gallery"
+            widget: "list"
+            min: 5
+            max: 5
+            collapsed: false
+            hint: "Exactly five photos, in order. Shown in a row on desktop, two then three on mobile."
+            field:
+              label: "Photo"
+              name: "photo"
+              widget: "image"
+          - label: "Mission photo"
+            name: "missionImage"
+            widget: "image"
+            hint: "Beside the 'Founded in Houston' text."
 
   - name: "success-stories"
     label: "Good Part Club"

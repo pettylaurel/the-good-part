@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="nav.css">
     <script>
       // Netlify invite and password-reset emails land on the home page with a token
       // in the URL hash. Forward those to the CMS sign-in page, keeping the token.
@@ -20,6 +21,40 @@
     </script>
   </head>
   <body>
+    <header class="site-header">
+      <a class="site-logo" href="index.html"><img src="assets/images/logo.svg" alt="The Good Part Rescue"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <div class="nav-items">
+          <div class="nav-dropdown">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-about">
+              About Us
+              <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="nav-menu" id="menu-about" hidden>
+              <li><a href="about.html">Our Story</a></li>
+              <li><a href="about.html">Meet the Team</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="nav-dropdown">
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-involved">
+              Get Involved
+              <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="nav-menu" id="menu-involved" hidden>
+              <li><a href="#">Volunteer</a></li>
+              <li><a href="#">Foster</a></li>
+            </ul>
+          </div>
+          <a class="nav-link" href="index.html#dogs">Adopt</a>
+        </div>
+        <a class="btn-donate" href="#">Donate</a>
+      </nav>
+    </header>
     <main>
       <!-- Adoptable dogs: listing and detail (detail shows when the URL hash is #dog/<slug>) -->
       <section class="dogs" id="dogs" aria-live="polite">
@@ -59,5 +94,6 @@
       </section>
     </main>
     <script src="site.js"></script>
+      <script src="nav.js"></script>
   </body>
 </html>
