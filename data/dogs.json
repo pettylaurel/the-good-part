@@ -1,22 +1,22 @@
 {
   "dogs": [
     {
+      "available": true,
       "name": "Preston",
       "photos": [
-        "/assets/uploads/preston-1.jpg",
-        "/assets/uploads/preston-2.jpg",
-        "/assets/uploads/preston-3.jpg",
-        "/assets/uploads/preston-4.jpg",
-        "/assets/uploads/preston-5.jpg",
-        "/assets/uploads/preston-6.jpg"
+        "/assets/uploads/preston1.png",
+        "/assets/uploads/preston2.png",
+        "/assets/uploads/preston3.png",
+        "/assets/uploads/preston4.png",
+        "/assets/uploads/preston5.png",
+        "/assets/uploads/preston6.png",
+        "/assets/uploads/preston-7.png"
       ],
       "breed": "Mixed Breed (Medium)",
       "sex": "Male",
       "weight": "20 lbs.",
       "age": "5 years",
-      "bio": "Bio. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam ornare felis felis, eget lobortis urna finibus a. Maecenas tempus quam nec maximus lobortis. Sed nulla mauris, viverra eu nunc nec, aliquet pharetra nunc. Etiam venenatis porttitor ornare. Aliquam erat volutpat. Sed eu pellentesque purus. Nulla feugiat magna id eleifend semper. In viverra interdum odio a consequat. Maecenas tempus quam nec maximus lobortisaliquet pharetra.\n\nBio. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam ornare felis felis, eget lobortis urna finibus a. Maecenas tempus quam nec maximus lobortis. Sed nulla mauris, viverra eu nunc nec, aliquet pharetra nunc. Etiam venenatis porttitor ornare. Aliquam erat volutpat. Sed eu pellentesque purus. Nulla feugiat magna id eleifend semper. In viverra interdum odio a consequat. Maecenas tempus quam nec maximus lobortisaliquet pharetra.\n\nBio. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam ornare felis felis, eget lobortis urna finibus a. Maecenas tempus quam nec maximus lobortis. Sed nulla mauris, viverra eu nunc nec, aliquet pharetra nunc.",
-      "available": true,
-      "adoptionFormUrl": ""
+      "bio": "Bio. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam ornare felis felis, eget lobortis urna finibus a. Maecenas tempus quam nec maximus lobortis. Sed nulla mauris, viverra eu nunc nec, aliquet pharetra nunc. Etiam venenatis porttitor ornare. Aliquam erat volutpat. Sed eu pellentesque purus. Nulla feugiat magna id eleifend semper. In viverra interdum odio a consequat. Maecenas tempus quam nec maximus lobortisaliquet pharetra. \n\nBio. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam ornare felis felis, eget lobortis urna finibus a. Maecenas tempus quam nec maximus lobortis. Sed nulla mauris, viverra eu nunc nec, aliquet pharetra nunc. Etiam venenatis porttitor ornare. Aliquam erat volutpat. Sed eu pellentesque purus. Nulla feugiat magna id eleifend semper. In viverra interdum odio a consequat. Maecenas tempus quam nec maximus lobortisaliquet pharetra.\n\nBio. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam ornare felis felis, eget lobortis urna finibus a. Maecenas tempus quam nec maximus lobortis. Sed nulla mauris, viverra eu nunc nec, aliquet pharetra nunc. "
     }
   ]
 }
