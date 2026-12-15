@@ -1,0 +1,418 @@
+/* The Good Part: CMS test page
+   Mobile first. Desktop layouts start at 900px. */
+
+:root {
+  --blue: #4b9db9;
+  --blue-text: #287fa3;
+  --coral: #e9766a;
+  --ink: #1e1e1e;
+  --title: #303030;
+  --muted: #5a5a5a;
+  --navy: #466c82;
+  --gold: #f1c47d;
+  --blush: #f2d8ce;
+  --photo-bg: #d9e1e5;
+  --shadow: 0 1px 2px rgba(12, 12, 13, 0.1), 0 1px 2px rgba(12, 12, 13, 0.05);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+/* Photos that have not been uploaded yet show a grey panel. */
+.is-missing { visibility: hidden; }
+
+/* ---------- Adoptable dogs: listing ---------- */
+
+.dog-listing { padding: 12px 20px 32px; }
+
+.dog-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "name"
+    "stats"
+    "photo"
+    "bio"
+    "actions";
+  gap: 18px;
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.dog-card:last-child { border-bottom: 0; }
+
+.dog-card > h2 {
+  grid-area: name;
+  margin: 0;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 40px;
+  letter-spacing: 0.26px;
+  color: var(--blue);
+}
+
+.dog-stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.stat { display: flex; gap: 8px; align-items: flex-start; }
+
+.stat-icon { width: 24px; height: 24px; flex: none; color: var(--ink); }
+
+.stat-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stat-text { display: flex; flex-direction: column; min-width: 0; }
+
+.stat-label { font-weight: 700; font-size: 13px; line-height: 18px; }
+
+.stat-value { font-weight: 400; font-size: 14px; line-height: 21px; }
+
+.photo-wrap { background: var(--photo-bg); overflow: hidden; position: relative; }
+
+.photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+.dog-card .photo-wrap { grid-area: photo; height: 334px; }
+
+.dog-bio {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.16px;
+  white-space: pre-line;
+  overflow: hidden;
+}
+
+/* Mobile listing: bio cut at six lines */
+.dog-card .dog-bio {
+  grid-area: bio;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+}
+
+.dog-actions { grid-area: actions; display: grid; gap: 12px; }
+
+.btn {
+  display: block;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: normal;
+  letter-spacing: 1.5px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.btn-primary { background: var(--coral); color: #fff; }
+
+.btn-outline { border: 2px solid var(--coral); color: var(--coral); }
+
+/* ---------- Adoptable dogs: detail ---------- */
+
+.dog-detail { padding: 12px 20px 32px; }
+
+.dog-detail-inner {
+  display: grid;
+  gap: 18px;
+}
+
+.back-link {
+  justify-self: start;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue-text);
+  text-decoration: none;
+}
+
+.dog-detail-inner > h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: 0.32px;
+  color: var(--blue);
+}
+
+.gallery { position: relative; }
+
+.gallery-main { position: relative; height: 334px; background: var(--photo-bg); overflow: hidden; }
+
+.gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: rgba(26, 37, 37, 0.5);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gallery-nav.prev { left: 12px; }
+
+.gallery-nav.next { right: 12px; }
+
+.thumbs { display: flex; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+
+.thumb {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+
+.thumb[aria-current="true"] { border-color: var(--coral); }
+
+.thumb .photo-wrap { aspect-ratio: 1 / 1; }
+
+.dog-detail-bio p { margin: 0 0 16px; font-size: 16px; line-height: 24px; letter-spacing: 0.16px; }
+
+.dog-detail-bio p:last-child { margin-bottom: 0; }
+
+.dog-detail-apply { display: block; }
+
+/* ---------- Success stories ---------- */
+
+.stories {
+  position: relative;
+  background: var(--navy);
+  color: #fff;
+  padding: 36px 24px 32px;
+}
+
+.stories-head {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto 24px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+  color: var(--gold);
+}
+
+.stories h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: 1.56px;
+  color: #fff;
+  max-width: 60%;
+}
+
+.club-badge {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  width: 136px;
+  height: 136px;
+}
+
+.story-list { display: grid; gap: 24px; max-width: 1180px; margin: 0 auto; }
+
+.story-card {
+  background: #fff;
+  color: var(--title);
+  border-radius: 8px;
+  padding: 16px 16px 24px;
+}
+
+.story-card .photo-wrap { aspect-ratio: 430 / 444; border-radius: 6px; }
+
+.story-name {
+  margin: 12px 0 0;
+  font-weight: 500;
+  font-size: 36px;
+  line-height: normal;
+  letter-spacing: 1.44px;
+}
+
+.story-name .star { font-size: 22px; letter-spacing: 0.88px; }
+
+.story-intro,
+.story-date {
+  margin: 0;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--blue-text);
+}
+
+.story-date { margin-top: 2px; }
+
+.story-details { display: grid; gap: 12px; margin: 12px 0 0; }
+
+.story-details dd { margin: 0; }
+
+.story-detail-label { margin: 0; font-weight: 700; font-size: 16px; line-height: 1.4; }
+
+.story-detail-answer { margin: 0; font-weight: 400; font-size: 20px; line-height: 1.4; }
+
+.footnote {
+  max-width: 1180px;
+  margin: 24px auto 0;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.64px;
+}
+
+/* ---------- Instagram placeholder ---------- */
+
+.instagram { background: var(--blush); padding: 36px 24px 48px; }
+
+.instagram h2 {
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 33px;
+  letter-spacing: 0.78px;
+  color: var(--title);
+}
+
+.ig-link { font-weight: 600; font-size: 16px; line-height: 1.5; color: var(--coral); text-decoration: none; }
+
+.ig-placeholder {
+  margin-top: 24px;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 2px dashed var(--coral);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Desktop (900px and up) ---------- */
+
+@media (min-width: 900px) {
+  .dog-listing { padding: 24px 64px 32px; }
+
+  .dog-card {
+    grid-template-columns: 498px 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "photo name"
+      "photo stats"
+      "photo bio"
+      "photo actions";
+    column-gap: 32px;
+    align-items: start;
+    padding: 24px;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .dog-card > h2 { font-size: 40px; line-height: 1.5; letter-spacing: 0.4px; }
+
+  .dog-card .photo-wrap { height: 498px; }
+
+  .dog-stats { gap: 16px 60px; justify-content: start; }
+
+  .stat-icon { width: 24px; height: 24px; }
+
+  .stat-label { font-size: 16px; line-height: 1.4; }
+
+  .stat-value { font-size: 18px; line-height: 1.4; }
+
+  /* Desktop listing keeps its layout: bio excerpt runs seven lines */
+  .dog-card .dog-bio {
+    -webkit-line-clamp: 7;
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: 0.18px;
+    padding-right: 20px;
+  }
+
+  .dog-actions { grid-template-columns: max-content max-content; gap: 24px; }
+
+  .dog-detail { padding: 24px 64px 48px; }
+
+  .dog-detail-inner {
+    grid-template-columns: 498px 1fr;
+    grid-template-areas:
+      "back back"
+      "gallery name"
+      "gallery stats"
+      "gallery bio"
+      "gallery apply";
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .back-link { grid-area: back; }
+
+  .dog-detail-inner > h2 { grid-area: name; font-size: 40px; line-height: 1.5; letter-spacing: 0.4px; }
+
+  .dog-detail-inner > .dog-stats { grid-area: stats; }
+
+  .gallery { grid-area: gallery; }
+
+  .gallery-main { height: 498px; }
+
+  .dog-detail-bio { grid-area: bio; }
+
+  .dog-detail-bio p { font-size: 18px; line-height: 1.5; letter-spacing: 0.18px; }
+
+  .dog-detail-apply { grid-area: apply; justify-self: start; min-width: 220px; }
+
+  .stories { padding: 48px 64px 48px; }
+
+  .stories h2 { font-size: 26px; max-width: none; }
+
+  .club-badge { top: -24px; right: 0; }
+
+  .story-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .instagram { padding: 48px 64px 56px; }
+
+  .instagram h2 { font-size: 36px; line-height: normal; letter-spacing: 2.16px; }
+}

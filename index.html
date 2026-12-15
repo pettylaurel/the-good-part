@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Good Part | Test page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <!-- Adoptable dogs: listing and detail (detail shows when the URL hash is #dog/<slug>) -->
+      <section class="dogs" id="dogs" aria-live="polite">
+        <div id="dog-listing" class="dog-listing"></div>
+        <div id="dog-detail" class="dog-detail" hidden></div>
+      </section>
+
+      <!-- Success stories -->
+      <section class="stories" id="stories">
+        <header class="stories-head">
+          <p class="kicker">Officially living the good life</p>
+          <h2>REAL DOGS.<br>REAL HAPPY ENDINGS.</h2>
+          <img class="club-badge" src="assets/images/club-badge.png" alt="The Good Part Club badge" width="136" height="136" onerror="this.hidden = true">
+        </header>
+        <div id="story-list" class="story-list"></div>
+        <p id="story-footnote" class="footnote" hidden>*Fostered by us and adopted through Caitie’s Foster Fam</p>
+      </section>
+
+      <!-- Instagram: placeholder until the Curator widget is connected -->
+      <section class="instagram" id="instagram">
+        <h2>FOLLOW ALONG ON OUR ADVENTURES!</h2>
+        <a class="ig-link" href="https://www.instagram.com/thegoodpartrescue/" target="_blank" rel="noopener">Join us on Instagram @thegoodpartrescue</a>
+        <div class="ig-placeholder" role="region" aria-label="Instagram feed placeholder">
+          Instagram feed placeholder. The Curator widget connects here after the CMS test.
+        </div>
+      </section>
+    </main>
+    <script src="site.js"></script>
+  </body>
+</html>
