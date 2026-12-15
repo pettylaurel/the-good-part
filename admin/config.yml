@@ -86,7 +86,7 @@ collections:
               - label: "Photo"
                 name: "photo"
                 widget: "image"
-              - label: "Fostered by us?"
+              - label: "Adopted through Caitie's Foster Fam?"
                 name: "fosteredByUs"
                 widget: "boolean"
                 default: false
