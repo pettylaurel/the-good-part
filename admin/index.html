@@ -160,7 +160,7 @@
           var stories = data ? data.toJS() : [];
           var anyFostered = stories.some(function (s) { return s.fosteredByUs; });
           return h("div", { style: { background: "#f3f2f0", padding: "32px 0" } },
-            h("div", { className: "story-list", style: { width: STORY_CARD_WIDTH + "px", margin: "0 auto" } },
+            h("div", { className: "story-list", style: { width: STORY_CARD_WIDTH + "px", margin: "0 auto", gridTemplateColumns: "minmax(0, 1fr)" } },
               stories.map(function (s, i) { return self.story(s, i); })
             ),
             anyFostered ? h("p", { className: "footnote", style: { width: STORY_CARD_WIDTH + "px", margin: "16px auto 0" } },
