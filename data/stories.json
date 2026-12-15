@@ -2,35 +2,53 @@
   "stories": [
     {
       "name": "Lionel",
-      "photo": "/assets/uploads/lionel.jpg",
+      "photo": "/assets/uploads/lionel.png",
       "fosteredByUs": true,
       "intro": "Got his happily ever after:",
       "adoptionDate": "2026-03-04",
       "details": [
-        { "label": "Superpower:", "answer": "Making strangers fall in love" },
-        { "label": "Current status:", "answer": "Spoiled rotten" }
+        {
+          "label": "Superpower:",
+          "answer": "Making strangers fall in love"
+        },
+        {
+          "label": "Current status:",
+          "answer": "Spoiled rotten"
+        }
       ]
     },
     {
       "name": "Butterball",
-      "photo": "/assets/uploads/butterball.jpg",
+      "photo": "/assets/uploads/butterball.png",
       "fosteredByUs": true,
       "intro": "Landed her dream couch:",
       "adoptionDate": "2026-08-16",
       "details": [
-        { "label": "Known for:", "answer": "Aggressive tail wagging" },
-        { "label": "New job title:", "answer": "Chief Treat Inspector" }
+        {
+          "label": "Known for:",
+          "answer": "Aggressive tail wagging"
+        },
+        {
+          "label": "New job title:",
+          "answer": "Chief Treat Inspector"
+        }
       ]
     },
     {
       "name": "Kevin",
-      "photo": "/assets/uploads/kevin.jpg",
+      "photo": "/assets/uploads/screenshot-2026-12-15-at-2.50.59 pm.png",
       "fosteredByUs": true,
       "intro": "Found his people:",
       "adoptionDate": "2025-05-02",
       "details": [
-        { "label": "Favorite thing:", "answer": "Absolutely everyone" },
-        { "label": "Living his best life:", "answer": "In Chicago, IL" }
+        {
+          "label": "Favorite thing:",
+          "answer": "Absolutely everyone"
+        },
+        {
+          "label": "Living his best life:",
+          "answer": "In Chicago, IL"
+        }
       ]
     }
   ]
