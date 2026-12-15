@@ -23,7 +23,9 @@ collections:
           - label: "Photos"
             name: "photos"
             widget: "list"
-            hint: "The first photo is the card image. The rest show as thumbnails on the detail page."
+            hint: "The first photo is the card image. The rest show as thumbnails on the detail page. Maximum 18."
+            min: 1
+            max: 18
             field:
               label: "Photo"
               name: "photo"

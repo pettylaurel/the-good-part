@@ -132,7 +132,8 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
 }
 
-.btn-primary { background: var(--coral); color: #fff; }
+/* Same 2px border as the outline button, so both labels sit on the same line */
+.btn-primary { background: var(--coral); color: #fff; border: 2px solid var(--coral); }
 
 .btn-outline { border: 2px solid var(--coral); color: var(--coral); }
 
@@ -145,13 +146,20 @@ img { display: block; max-width: 100%; }
   gap: 18px;
 }
 
-.back-link {
-  justify-self: start;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--blue-text);
-  text-decoration: none;
+/* Desktop-only listing header and link (the mobile frames have none) */
+.dogs-head,
+.dogs-follow { display: none; }
+
+.breadcrumb {
+  display: none;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--title);
 }
+
+.breadcrumb a { color: var(--coral); font-weight: 700; text-decoration: none; }
+
+.crumb-sep { font-weight: 300; }
 
 .dog-detail-inner > h2 {
   margin: 0;
@@ -174,12 +182,11 @@ img { display: block; max-width: 100%; }
   transform: translateY(-50%);
   width: 44px;
   height: 44px;
+  padding: 0;
   border: 0;
-  border-radius: 22px;
+  border-radius: 50%;
   background: rgba(26, 37, 37, 0.5);
   color: #fff;
-  font-size: 26px;
-  line-height: 1;
   cursor: pointer;
 }
 
@@ -187,20 +194,43 @@ img { display: block; max-width: 100%; }
 
 .gallery-nav.next { right: 12px; }
 
-.thumbs { display: flex; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.gallery-nav { display: flex; align-items: center; justify-content: center; }
 
-.thumb {
-  flex: 1 1 0;
-  min-width: 0;
+.gallery-nav svg { width: 24px; height: 24px; fill: none; }
+
+/* Six per row; more photos wrap onto new rows (up to 18 per dog) */
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0 0;
   padding: 0;
-  border: 2px solid transparent;
+  list-style: none;
+}
+
+.thumb-item { flex: 1 1 0; min-width: 0; }
+
+/* Button has no border or padding of its own. The square and the
+   selected-state ring both live on the photo wrapper. */
+.thumb {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
   background: none;
   cursor: pointer;
 }
 
-.thumb[aria-current="true"] { border-color: var(--coral); }
+.thumb[aria-current="true"] .photo-wrap { outline-color: var(--coral); }
 
-.thumb .photo-wrap { aspect-ratio: 1 / 1; }
+.thumb .photo-wrap {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
 
 .dog-detail-bio p { margin: 0 0 16px; font-size: 16px; line-height: 24px; letter-spacing: 0.16px; }
 
@@ -239,19 +269,25 @@ img { display: block; max-width: 100%; }
   line-height: 1.5;
   letter-spacing: 1.56px;
   color: #fff;
-  max-width: 60%;
+}
+
+.story-list-wrap {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
 .club-badge {
   position: absolute;
-  top: -8px;
-  right: 0;
+  top: -48px;
+  right: -8px;
   width: 136px;
   height: 136px;
+  z-index: 1;
   filter: drop-shadow(0 1px 2px rgba(12, 12, 13, 0.2));
 }
 
-.story-list { display: grid; gap: 24px; max-width: 1180px; margin: 0 auto; }
+.story-list { display: grid; gap: 24px; }
 
 .story-card {
   background: #fff;
@@ -270,7 +306,15 @@ img { display: block; max-width: 100%; }
   letter-spacing: 1.44px;
 }
 
-.story-name .star { font-size: 22px; letter-spacing: 0.88px; }
+/* Asterisk sits at the top of the name, not on the baseline */
+.story-name .star {
+  display: inline-block;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.88px;
+  vertical-align: top;
+  margin-left: 2px;
+}
 
 .story-intro,
 .story-date {
@@ -297,7 +341,7 @@ img { display: block; max-width: 100%; }
   font-weight: 500;
   font-size: 16px;
   line-height: 1.5;
-  letter-spacing: 0.64px;
+  letter-spacing: 0;
 }
 
 /* ---------- Instagram placeholder ---------- */
@@ -334,7 +378,71 @@ img { display: block; max-width: 100%; }
 /* ---------- Desktop (900px and up) ---------- */
 
 @media (min-width: 900px) {
-  .dog-listing { padding: 24px 64px 32px; }
+  /* Desktop: cream section, everything held to a 1080px column */
+  .dogs {
+    background: #f3f2f0;
+    padding: 48px 24px 80px;
+  }
+
+  .dogs > * { max-width: 1080px; margin-left: auto; margin-right: auto; }
+
+  .dogs-head { display: block; padding-bottom: 32px; }
+
+  .dogs-head h2 {
+    margin: 0;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.2;
+    letter-spacing: 0.56px;
+    color: #1a2525;
+  }
+
+  .dogs-head p {
+    margin: 8px 0 0;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+
+  .dogs-follow {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 4px;
+    margin-top: 24px;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 0;
+    color: var(--coral);
+    text-decoration: none;
+  }
+
+  .dogs-follow-icon { width: 24px; height: 24px; display: inline-flex; flex: none; }
+
+  .dogs-follow-chevron { width: 16px; height: 16px; display: inline-flex; margin-left: 2px; }
+
+  .dogs-follow-icon svg,
+  .dogs-follow-chevron svg { width: 100%; height: 100%; fill: none; }
+
+  /* The chevron glyph fills the middle 4px of its 16px box, so the box is
+     pulled in on the left and tightened on the right to sit against "Adopt". */
+  .breadcrumb { display: block; padding: 16px 0; }
+
+  .crumb-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin: 0 -2px 0 -6px;
+    vertical-align: -3px;
+  }
+
+  .crumb-icon svg { width: 100%; height: 100%; fill: none; color: var(--coral); }
+
+  .crumb-sep { font-weight: 200; padding: 0 8px; }
+
+  .dog-listing { padding: 0; }
 
   .dog-card {
     grid-template-columns: 498px 1fr;
@@ -349,6 +457,7 @@ img { display: block; max-width: 100%; }
     padding: 24px;
     border: 0;
     border-radius: 12px;
+    background: #fff;
     box-shadow: var(--shadow);
   }
 
@@ -375,21 +484,25 @@ img { display: block; max-width: 100%; }
 
   .dog-actions { grid-template-columns: max-content max-content; gap: 24px; }
 
-  .dog-detail { padding: 24px 64px 48px; }
+  .dog-detail { padding: 0 0 48px; }
+
+  .breadcrumb { display: block; padding: 16px 0 16px; }
 
   .dog-detail-inner {
+    display: grid;
     grid-template-columns: 498px 1fr;
     grid-template-areas:
-      "back back"
       "gallery name"
       "gallery stats"
       "gallery bio"
       "gallery apply";
     column-gap: 32px;
     align-items: start;
+    padding: 24px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
   }
-
-  .back-link { grid-area: back; }
 
   .dog-detail-inner > h2 { grid-area: name; font-size: 40px; line-height: 1.5; letter-spacing: 0.4px; }
 
@@ -399,6 +512,14 @@ img { display: block; max-width: 100%; }
 
   .gallery-main { height: 498px; }
 
+  .gallery-nav { width: 36px; height: 36px; }
+
+  .gallery-nav svg { width: 20px; height: 20px; }
+
+  .gallery-nav.prev { left: 14px; }
+
+  .gallery-nav.next { right: 12px; }
+
   .dog-detail-bio { grid-area: bio; }
 
   .dog-detail-bio p { font-size: 18px; line-height: 1.5; letter-spacing: 0.18px; }
@@ -407,9 +528,9 @@ img { display: block; max-width: 100%; }
 
   .stories { padding: 48px 64px 48px; }
 
-  .stories h2 { font-size: 26px; max-width: none; }
+  .stories h2 { font-size: 36px; white-space: nowrap; }
 
-  .club-badge { top: -24px; right: 0; }
+  .club-badge { top: -70px; right: -60px; width: 160px; height: 160px; }
 
   .story-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 

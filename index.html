@@ -13,7 +13,16 @@
     <main>
       <!-- Adoptable dogs: listing and detail (detail shows when the URL hash is #dog/<slug>) -->
       <section class="dogs" id="dogs" aria-live="polite">
+        <header class="dogs-head" id="dogs-head">
+          <h2>Adoptable Dogs</h2>
+          <p>Every great love story starts somewhere — maybe yours starts right here</p>
+        </header>
         <div id="dog-listing" class="dog-listing"></div>
+        <a class="dogs-follow" id="dogs-follow" href="#instagram">
+          <span class="dogs-follow-icon" data-icon="dog"></span>
+          <span class="dogs-follow-text">Follow along for new arrivals</span>
+          <span class="dogs-follow-chevron" data-icon="chevronRight"></span>
+        </a>
         <div id="dog-detail" class="dog-detail" hidden></div>
       </section>
 
@@ -21,10 +30,12 @@
       <section class="stories" id="stories">
         <header class="stories-head">
           <p class="kicker">Officially living the good life</p>
-          <h2>REAL DOGS.<br>REAL HAPPY ENDINGS.</h2>
-          <img class="club-badge" src="assets/images/club-badge.png" alt="The Good Part Club badge" width="136" height="136" onerror="this.hidden = true">
+          <h2>REAL DOGS. REAL HAPPY ENDINGS.</h2>
         </header>
-        <div id="story-list" class="story-list"></div>
+        <div class="story-list-wrap">
+          <img class="club-badge" src="assets/images/club-badge.png" alt="The Good Part Club badge" width="136" height="136" onerror="this.hidden = true">
+          <div id="story-list" class="story-list"></div>
+        </div>
         <p id="story-footnote" class="footnote" hidden>*Fostered by us and adopted through Caitie’s Foster Fam</p>
       </section>
 
