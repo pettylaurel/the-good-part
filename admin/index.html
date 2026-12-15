@@ -12,5 +12,93 @@
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <!-- Decap CMS reads admin/config.yml from this folder. -->
     <script src="https://unpkg.com/decap-cms@^3.1.0/dist/decap-cms.js"></script>
+    <script>
+      // Show the preview pane in the site's own styles.
+      CMS.registerPreviewStyle("/styles.css");
+
+      var FONT = "Nunito, sans-serif";
+      var INK = "#1A2525";
+      var MUTED = "#6B7272";
+
+      function formatDate(iso) {
+        if (!iso) return "";
+        var parts = String(iso).slice(0, 10).split("-");
+        var months = ["January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"];
+        if (parts.length !== 3) return iso;
+        return months[parseInt(parts[1], 10) - 1] + " " + parseInt(parts[2], 10) + ", " + parts[0];
+      }
+
+      var DogsPreview = createClass({
+        card: function (dog, i) {
+          var photos = dog.photos || [];
+          var img = photos.length ? this.props.getAsset(photos[0]).toString() : null;
+          var paragraphs = String(dog.bio || "").split(/\n\s*\n/).filter(Boolean);
+          var facts = [dog.breed, dog.sex, dog.weight, dog.age].filter(Boolean).join(" · ");
+          return h("div", {
+            key: i,
+            style: { background: "#fff", marginBottom: "24px", display: "grid",
+              gridTemplateColumns: "1fr 1fr", fontFamily: FONT }
+          },
+            img ? h("img", { src: img, style: { width: "100%", aspectRatio: "1 / 1", objectFit: "cover" } }) : h("div", { style: { background: "#e6e4e1" } }),
+            h("div", { style: { padding: "24px" } },
+              dog.available === false ? h("div", { style: { color: "#B00020", fontWeight: 700, marginBottom: "8px" } }, "Hidden from listing (Available is off)") : null,
+              h("h3", { style: { margin: "0 0 8px", color: INK, fontSize: "28px" } }, dog.name || "Unnamed"),
+              h("div", { style: { color: MUTED, marginBottom: "16px" } }, facts),
+              paragraphs.map(function (p, j) {
+                return h("p", { key: j, style: { color: INK, lineHeight: 1.5 } }, p);
+              })
+            )
+          );
+        },
+        render: function () {
+          var self = this;
+          var data = this.props.entry.getIn(["data", "dogs"]);
+          var dogs = data ? data.toJS() : [];
+          return h("div", { style: { background: "#f3f2f0", padding: "32px", fontFamily: FONT } },
+            h("h2", { style: { color: INK, fontSize: "40px", margin: "0 0 24px" } }, "Adoptable Dogs"),
+            dogs.map(function (dog, i) { return self.card(dog, i); })
+          );
+        }
+      });
+
+      var StoriesPreview = createClass({
+        story: function (story, i) {
+          var img = story.photo ? this.props.getAsset(story.photo).toString() : null;
+          var details = story.details || [];
+          return h("div", {
+            key: i,
+            style: { background: "#fff", padding: "24px", marginBottom: "24px", fontFamily: FONT }
+          },
+            img ? h("img", { src: img, style: { width: "100%", aspectRatio: "4 / 3", objectFit: "cover", marginBottom: "16px" } }) : null,
+            h("div", { style: { fontSize: "24px", fontWeight: 800, color: INK } },
+              story.name || "Unnamed",
+              story.fosteredByUs ? h("span", { style: { color: "#E8553D", marginLeft: "4px" } }, "*") : null
+            ),
+            story.intro ? h("div", { style: { color: MUTED, margin: "4px 0 12px" } }, story.intro) : null,
+            story.adoptionDate ? h("div", { style: { color: INK, marginBottom: "12px" } }, formatDate(story.adoptionDate)) : null,
+            details.map(function (d, j) {
+              return h("div", { key: j, style: { color: INK, marginBottom: "6px" } },
+                h("strong", {}, d.label), " ", d.answer
+              );
+            })
+          );
+        },
+        render: function () {
+          var self = this;
+          var data = this.props.entry.getIn(["data", "stories"]);
+          var stories = data ? data.toJS() : [];
+          var anyFostered = stories.some(function (s) { return s.fosteredByUs; });
+          return h("div", { style: { background: "#f3f2f0", padding: "32px", fontFamily: FONT } },
+            h("h2", { style: { color: INK, fontSize: "36px", margin: "0 0 24px" } }, "REAL DOGS. REAL HAPPY ENDINGS."),
+            stories.map(function (s, i) { return self.story(s, i); }),
+            anyFostered ? h("p", { style: { color: MUTED, fontSize: "14px" } }, "*Fostered by us and adopted through Caitie’s Foster Fam") : null
+          );
+        }
+      });
+
+      CMS.registerPreviewTemplate("dogs", DogsPreview);
+      CMS.registerPreviewTemplate("success-stories", StoriesPreview);
+    </script>
   </body>
 </html>

@@ -110,6 +110,6 @@ collections:
                   - label: "Label"
                     name: "label"
                     widget: "string"
-                  - label: "Answer"
+                  - label: "Text"
                     name: "answer"
                     widget: "string"
